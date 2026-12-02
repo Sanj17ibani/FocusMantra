@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Environment - FocusMantra</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../styles/focus-environment.css">
+</head>
+
+<body>
+    <!-- Preserved FocusMantra Animated Background -->
+    <div class="gradient-background">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <div class="background-glow"></div>
+        <div class="grid-overlay"></div>
+        <div class="noise-overlay"></div>
+        <div class="particles-container" id="particles-container"></div>
+    </div>
+
+    <main class="dashboard focus-env-page">
+        <header class="header">
+            <a href="../index.html" class="logo" style="text-decoration: none; color: inherit;">
+                <span class="logo-icon">✓</span>
+                <span>FocusMantra</span>
+            </a>
+
+            <nav class="navigation" aria-label="Focus Environment navigation">
+                <a href="../index.html" class="nav-btn" style="text-decoration: none;">
+                    <span class="nav-icon" aria-hidden="true">←</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="../index.html#focus-mode" class="nav-btn" style="text-decoration: none;" title="Open Distraction-Free Focus Mode with your active timer">
+                    <span class="nav-icon" aria-hidden="true">⛶</span>
+                    <span class="nav-label">Focus Mode</span>
+                </a>
+                <a href="profile.html" class="nav-btn" style="text-decoration: none;">
+                    <span class="nav-icon" aria-hidden="true">●</span>
+                    <span class="nav-label">Profile</span>
+                </a>
+            </nav>
+        </header>
+
+        <section class="focus-env-hero">
+            <div>
+                <h1>Focus Environment Studio</h1>
+                <p>Craft your ideal ambient soundscape, mix custom layers, personalize timer themes, and configure distraction-free focus settings.</p>
+            </div>
+            <a href="../index.html#focus-mode" class="btn-primary" style="text-decoration: none;">
+                ⛶ Launch Full-Screen Focus Mode
+            </a>
+        </section>
+
+        <!-- Focus Environment Module Tabs -->
+        <div class="report-tabs" role="tablist" aria-label="Focus Environment modules">
+            <button type="button" class="report-tab active" data-fe-tab="sounds" role="tab">♪ Sound Library</button>
+            <button type="button" class="report-tab" data-fe-tab="mixer" role="tab">🎚 Sound Mixer & Presets</button>
+            <button type="button" class="report-tab" data-fe-tab="themes" role="tab">🎨 Timer Themes</button>
+            <button type="button" class="report-tab" data-fe-tab="settings" role="tab">⚙ Environment Settings</button>
+        </div>
+
+        <section data-fe-panel="sounds">
+            <div id="feSoundLibraryPanel"></div>
+        </section>
+
+        <section data-fe-panel="mixer" class="hidden">
+            <div id="feSoundMixerPanel"></div>
+        </section>
+
+        <section data-fe-panel="themes" class="hidden">
+            <div id="feThemesPanel"></div>
+        </section>
+
+        <section data-fe-panel="settings" class="hidden">
+            <div id="feSettingsPanel"></div>
+        </section>
+    </main>
+
+    <!-- Floating Ambient Mini-Player -->
+    <div id="ambientMiniPlayerRoot" class="ambient-mini-root hidden"></div>
+
+    <!-- Toasts -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="../js/api.js"></script>
+    <script src="../scripts/theme-manager.js"></script>
+    <script src="../scripts/audio-engine.js"></script>
+    <script src="../components/focus/sound-library.js"></script>
+    <script src="../components/focus/sound-player.js"></script>
+    <script src="../components/focus/sound-mixer.js"></script>
+    <script src="../components/focus/theme-selector.js"></script>
+    <script src="../scripts/focus-environment.js"></script>
+</body>
+
+</html>

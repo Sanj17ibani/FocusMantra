@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile & Account - FocusMantra</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+    <div class="gradient-background">
+        <div class="gradient-sphere sphere-1"></div>
+        <div class="gradient-sphere sphere-2"></div>
+        <div class="gradient-sphere sphere-3"></div>
+        <div class="background-glow"></div>
+        <div class="grid-overlay"></div>
+        <div class="noise-overlay"></div>
+        <div class="particles-container" id="particles-container"></div>
+    </div>
+
+    <main class="dashboard profile-dashboard" id="profilePageRoot">
+        <header class="header">
+            <a href="../index.html" class="logo auth-brand-link">
+                <span class="logo-icon">✓</span>
+                <span>FocusMantra</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="../index.html" class="nav-btn" style="text-decoration: none;">← Dashboard</a>
+                <button type="button" class="nav-btn" id="profileLogoutBtn">Sign Out</button>
+            </nav>
+        </header>
+
+        <section class="profile-hero">
+            <div class="profile-identity">
+                <div class="profile-avatar" id="profileAvatarInitial">F</div>
+                <div>
+                    <h1 id="profileHeaderName">Loading...</h1>
+                    <p id="profileHeaderEmail"></p>
+                    <p class="profile-joined" id="profileJoinedDate"></p>
+                </div>
+            </div>
+        </section>
+
+        <div class="auth-alert hidden" id="profileAlert" role="alert" style="margin-top: 18px;"></div>
+
+        <div class="profile-stats-row">
+            <div class="stat-card">
+                <div class="stat-icon">⏲</div>
+                <strong id="profileTotalSessions">0</strong>
+                <span>All-Time Sessions</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <strong id="profileTotalTasks">0</strong>
+                <span>Total Tasks</span>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">★</div>
+                <strong id="profileTotalAchievements">0</strong>
+                <span>Achievements</span>
+            </div>
+        </div>
+
+        <div class="profile-grid">
+            <!-- Profile Details -->
+            <section class="profile-card">
+                <h2>Profile Details</h2>
+                <form id="updateProfileForm">
+                    <div class="form-group">
+                        <label for="profileNameInput">Full Name</label>
+                        <input type="text" id="profileNameInput" class="form-control" maxlength="80" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="saveProfileBtn">Save Name</button>
+                </form>
+            </section>
+
+            <!-- Focus Goals -->
+            <section class="profile-card">
+                <h2>Focus Goals</h2>
+                <form id="updateGoalsForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="goalDailyInput">Daily Target (Sessions)</label>
+                            <input type="number" id="goalDailyInput" class="form-control" min="0" max="24" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="goalWeeklyInput">Weekly Target (Minutes)</label>
+                            <input type="number" id="goalWeeklyInput" class="form-control" min="0" max="10080" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" id="saveGoalsBtn">Save Goals</button>
+                </form>
+            </section>
+
+            <!-- Update Email with Verification -->
+            <section class="profile-card">
+                <h2>Update Email Address</h2>
+                <form id="requestEmailForm">
+                    <div class="form-group">
+                        <label for="newEmailInput">New Email Address</label>
+                        <input type="email" id="newEmailInput" class="form-control" placeholder="new@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailChangePassword">Current Password</label>
+                        <input type="password" id="emailChangePassword" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn-secondary" id="requestEmailBtn">Request Verification Token</button>
+                </form>
+
+                <div class="verify-box hidden" id="verifyEmailSection">
+                    <p class="muted-note hidden" id="devEmailTokenHint"></p>
+                    <form id="verifyEmailForm">
+                        <div class="form-group">
+                            <label for="emailVerifyTokenInput">Verification Token</label>
+                            <input type="text" id="emailVerifyTokenInput" class="form-control" placeholder="Paste verification token" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Confirm New Email</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Change Password -->
+            <section class="profile-card">
+                <h2>Change Password</h2>
+                <form id="changePasswordForm">
+                    <div class="form-group">
+                        <label for="currentPasswordInput">Current Password</label>
+                        <input type="password" id="currentPasswordInput" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPasswordInput">New Password</label>
+                        <input type="password" id="newPasswordInput" class="form-control" placeholder="8+ chars, upper, lower & number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmNewPasswordInput">Confirm New Password</label>
+                        <input type="password" id="confirmNewPasswordInput" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="changePasswordBtn">Change Password</button>
+                </form>
+            </section>
+
+            <!-- Achievements -->
+            <section class="profile-card profile-card-full">
+                <h2>Earned Achievements</h2>
+                <div class="achievements-grid" id="achievementsGrid"></div>
+            </section>
+
+            <!-- Delete Account -->
+            <section class="profile-card profile-card-full profile-card-danger">
+                <h2>Danger Zone — Delete Account</h2>
+                <p class="muted-note">
+                    Deleting your account permanently removes your profile, tasks, focus session history, settings, goals, and achievements. This action cannot be undone.
+                </p>
+                <form id="deleteAccountForm" class="form-row" style="align-items: end;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="deleteAccountPassword">Confirm Password</label>
+                        <input type="password" id="deleteAccountPassword" class="form-control" placeholder="Enter password to confirm" required>
+                    </div>
+                    <button type="submit" class="btn-primary" id="deleteAccountBtn">Delete My Account</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/auth.js"></script>
+</body>
+
+</html>

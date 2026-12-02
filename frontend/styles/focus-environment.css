@@ -1,0 +1,1138 @@
+/* =========================================================================
+   FocusMantra Feature 3: Focus Environment & Dynamic Theme System
+   Centralized CSS Custom Properties (--focus-*) — Zero Duplicated Theme CSS
+========================================================================= */
+
+:root {
+    --focus-bg-primary: #030003;
+    --focus-bg-secondary: #420517;
+    --focus-bg-tertiary: #170006;
+    --focus-accent: #ff315f;
+    --focus-accent-dark: #bd1247;
+    --focus-accent-soft: rgba(255, 49, 95, 0.20);
+    --focus-accent-glow: rgba(255, 0, 80, 0.35);
+    --focus-ring: #ff3d70;
+    --focus-ring-glow: rgba(255, 23, 79, 0.75);
+    --focus-btn: #ff315f;
+    --focus-btn-dark: #c30c43;
+    --focus-text: #ffffff;
+    --focus-text-muted: rgba(255, 255, 255, 0.65);
+    --focus-card: rgba(255, 255, 255, 0.08);
+    --focus-card-strong: rgba(255, 255, 255, 0.11);
+    --focus-border: rgba(255, 255, 255, 0.18);
+    --focus-blur: 25px;
+    --focus-font: Arial, Helvetica, sans-serif;
+    --focus-sphere-1: rgba(255, 0, 80, 0.65);
+    --focus-sphere-2: rgba(190, 0, 65, 0.55);
+    --focus-sphere-3: rgba(255, 40, 110, 0.35);
+    --focus-glow: rgba(255, 20, 80, 0.18);
+}
+
+/* =========================================================================
+   DYNAMIC THEME APPLICATION TO EXISTING FOCUSMANTRA ELEMENTS
+========================================================================= */
+
+body {
+    font-family: var(--focus-font);
+    color: var(--focus-text);
+    background: var(--focus-bg-primary);
+}
+
+.gradient-background {
+    background:
+        radial-gradient(circle at 20% 20%, var(--focus-bg-secondary) 0%, transparent 42%),
+        radial-gradient(circle at 80% 70%, var(--focus-bg-secondary) 0%, transparent 46%),
+        linear-gradient(135deg, var(--focus-bg-primary), var(--focus-bg-tertiary), var(--focus-bg-primary));
+}
+
+.sphere-1 {
+    background: linear-gradient(40deg, var(--focus-sphere-1), transparent 85%);
+}
+
+.sphere-2 {
+    background: linear-gradient(240deg, var(--focus-sphere-2), transparent 85%);
+}
+
+.sphere-3 {
+    background: linear-gradient(120deg, var(--focus-sphere-3), transparent 85%);
+}
+
+.background-glow {
+    background: radial-gradient(circle, var(--focus-glow), transparent 70%);
+}
+
+.particle {
+    background: var(--focus-ring);
+    box-shadow: 0 0 8px var(--focus-ring), 0 0 15px var(--focus-accent-glow);
+}
+
+.dashboard,
+.timer-card {
+    backdrop-filter: blur(var(--focus-blur));
+    -webkit-backdrop-filter: blur(var(--focus-blur));
+    border-color: var(--focus-border);
+}
+
+.progress {
+    stroke: var(--focus-ring);
+    filter: drop-shadow(0 0 8px var(--focus-ring-glow));
+}
+
+.mode.active,
+.filter-pill.active,
+.report-tab.active,
+.start-btn,
+.btn-primary,
+.completion-icon,
+.daily-goal-fill,
+.focusing-tag,
+.cycle-dot.completed,
+.active-task-dot {
+    background: linear-gradient(135deg, var(--focus-btn), var(--focus-btn-dark));
+}
+
+.start-btn,
+.btn-primary {
+    box-shadow: 0 10px 30px var(--focus-accent-glow);
+}
+
+.stat-icon,
+.quote-mark,
+.add-task span,
+.settings-section-title {
+    color: var(--focus-accent);
+}
+
+.quote-line {
+    background: var(--focus-ring);
+    box-shadow: 0 0 15px var(--focus-ring-glow);
+}
+
+/* Timer Animation Styles */
+body[data-timer-anim="glow"] .progress {
+    filter: drop-shadow(0 0 16px var(--focus-ring-glow)) drop-shadow(0 0 28px var(--focus-accent-glow));
+}
+
+body[data-timer-anim="pulse"] .timer-container,
+body[data-timer-anim="pulse"] .focus-mode-ring-wrap {
+    animation: timerBreath 4s ease-in-out infinite;
+}
+
+@keyframes timerBreath {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.022); }
+}
+
+body[data-timer-anim="minimal"] .progress {
+    filter: none;
+}
+
+/* Animations & Particles Disable Switches */
+body.animations-disabled .gradient-sphere,
+body.animations-disabled .background-glow,
+body.animations-disabled .timer-container,
+body.animations-disabled .focus-mode-ring-wrap {
+    animation: none !important;
+    transition: none !important;
+}
+
+body.particles-disabled .particles-container {
+    display: none !important;
+}
+
+/* Light Mode Support */
+body.theme-light {
+    color: #1b1016;
+}
+
+body.theme-light .dashboard,
+body.theme-light .timer-card,
+body.theme-light .stat-card,
+body.theme-light .daily-goal-card,
+body.theme-light .task-item,
+body.theme-light .sound-card,
+body.theme-light .preset-card,
+body.theme-light .theme-card,
+body.theme-light .theme-customizer-box,
+body.theme-light .focus-settings-card,
+body.theme-light .mixer-master-bar,
+body.theme-light .mixer-layer-row {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(27, 16, 22, 0.14);
+    color: #1b1016;
+}
+
+body.theme-light .nav-btn,
+body.theme-light .mode,
+body.theme-light .reset-btn,
+body.theme-light .skip-btn,
+body.theme-light .task-menu,
+body.theme-light .add-task,
+body.theme-light .filter-pill,
+body.theme-light .btn-secondary,
+body.theme-light .btn-ghost,
+body.theme-light .btn-ghost-sm,
+body.theme-light .task-action-btn,
+body.theme-light .fm-icon-btn {
+    color: #1b1016;
+    background: rgba(255, 255, 255, 0.65);
+    border-color: rgba(27, 16, 22, 0.16);
+}
+
+body.theme-light .mode.active,
+body.theme-light .filter-pill.active,
+body.theme-light .start-btn,
+body.theme-light .btn-primary,
+body.theme-light .sound-play-btn.active {
+    color: white;
+}
+
+body.theme-light .intro > p,
+body.theme-light .quote p,
+body.theme-light .stat-card span,
+body.theme-light .focus-message,
+body.theme-light .focus-message p,
+body.theme-light .task-title,
+body.theme-light .task-description,
+body.theme-light .sound-card-desc,
+body.theme-light .preset-card-layers,
+body.theme-light .theme-card-info span,
+body.theme-light .toggle-row,
+body.theme-light .form-group label {
+    color: #2b1a23;
+}
+
+body.theme-light .form-control,
+body.theme-light .task-search-input,
+body.theme-light .task-sort-select {
+    background: rgba(255, 255, 255, 0.85);
+    color: #1b1016;
+    border-color: rgba(27, 16, 22, 0.2);
+}
+
+body.theme-light .modal-box,
+body.theme-light .completion-box,
+body.theme-light .dropdown-menu,
+body.theme-light .focus-mode-sound-drawer {
+    background: rgba(252, 247, 250, 0.96);
+    color: #1b1016;
+    border-color: rgba(27, 16, 22, 0.16);
+}
+
+body.theme-light .dropdown-item {
+    color: #1b1016;
+}
+
+body.theme-light .progress-bg {
+    stroke: rgba(27, 16, 22, 0.12);
+}
+
+/* =========================================================================
+   TIMER CARD FOCUS MODE LAUNCHER BUTTON
+========================================================================= */
+
+.timer-card-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.timer-card-top-bar .modes {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.focus-mode-launch-btn {
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--focus-border);
+    background: var(--focus-card);
+    color: var(--focus-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+}
+
+.focus-mode-launch-btn:hover {
+    background: var(--focus-accent-soft);
+    border-color: var(--focus-accent);
+    transform: translateY(-2px);
+}
+
+/* =========================================================================
+   FOCUS ENVIRONMENT STUDIO MODAL & DEDICATED PAGE
+========================================================================= */
+
+.modal-box-xl {
+    width: 920px;
+    max-width: 100%;
+}
+
+.focus-env-page {
+    max-width: 1120px;
+}
+
+.focus-env-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 26px 0 20px;
+}
+
+.focus-env-hero h1 {
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.focus-env-hero p {
+    color: var(--focus-text-muted);
+    font-size: 15px;
+}
+
+.focus-subsection-title {
+    font-size: 15px;
+    margin: 18px 0 12px;
+    color: var(--focus-text);
+}
+
+/* =========================================================================
+   MODULE 1: AMBIENT SOUND LIBRARY
+========================================================================= */
+
+.sound-library-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sound-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sound-library-playing-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: var(--focus-accent-soft);
+    border: 1px solid var(--focus-accent);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sound-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 12px;
+}
+
+.sound-card {
+    padding: 15px;
+    border-radius: 16px;
+    background: var(--focus-card);
+    border: 1px solid var(--focus-border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sound-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--focus-accent);
+}
+
+.sound-card.is-playing {
+    border-color: var(--focus-ring);
+    box-shadow: 0 8px 26px var(--focus-accent-glow);
+}
+
+.sound-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sound-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--focus-accent-soft);
+    border: 1px solid var(--focus-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.sound-card-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.sound-card-meta h4 {
+    font-size: 15px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sound-category-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--focus-text-muted);
+}
+
+.sound-fav-btn {
+    border: none;
+    background: transparent;
+    color: var(--focus-text-muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 2px 4px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.sound-fav-btn:hover,
+.sound-fav-btn.active {
+    color: #fbbf24;
+    transform: scale(1.15);
+}
+
+.sound-card-desc {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--focus-text-muted);
+    flex: 1;
+}
+
+.sound-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sound-play-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--focus-border);
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--focus-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sound-play-btn:hover,
+.sound-play-btn.active {
+    background: linear-gradient(135deg, var(--focus-btn), var(--focus-btn-dark));
+    border-color: transparent;
+    color: white;
+}
+
+.sound-vol-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sound-vol-row input[type="range"],
+.mixer-layer-slider input[type="range"],
+.mixer-master-left input[type="range"],
+.ambient-mini-slider,
+.fm-sound-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--focus-accent);
+    cursor: pointer;
+}
+
+.sound-vol-val {
+    font-size: 11px;
+    min-width: 34px;
+    text-align: right;
+    color: var(--focus-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.sound-error-msg {
+    font-size: 11px;
+    color: #ff8aa6;
+    background: rgba(255, 49, 95, 0.15);
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+/* =========================================================================
+   MODULE 2: ADVANCED SOUND MIXER & PRESETS
+========================================================================= */
+
+.mixer-master-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--focus-card);
+    border: 1px solid var(--focus-border);
+    margin-bottom: 14px;
+}
+
+.mixer-master-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 210px;
+}
+
+.mixer-master-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mixer-add-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.mixer-add-row select {
+    flex: 1;
+}
+
+.mixer-layers-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.mixer-layer-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--focus-card);
+    border: 1px solid var(--focus-border);
+}
+
+.mixer-layer-row.playing {
+    border-color: var(--focus-accent);
+}
+
+.mixer-layer-info {
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mixer-layer-info strong { font-size: 14px; }
+.mixer-layer-info span { font-size: 11px; color: var(--focus-text-muted); }
+
+.mixer-layer-slider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 140px;
+}
+
+.mixer-layer-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mixer-save-preset-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mixer-save-preset-form input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.presets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 12px;
+}
+
+.preset-card {
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--focus-card);
+    border: 1px solid var(--focus-border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.preset-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.preset-card-layers {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--focus-text-muted);
+    flex: 1;
+}
+
+.preset-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.btn-sm {
+    padding: 7px 14px;
+    font-size: 12px;
+}
+
+/* =========================================================================
+   FLOATING AMBIENT MINI-PLAYER BAR
+========================================================================= */
+
+.ambient-mini-root {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 90;
+    width: min(760px, calc(100% - 28px));
+}
+
+.ambient-mini-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(40, 4, 18, 0.94), rgba(14, 1, 8, 0.96));
+    border: 1px solid var(--focus-accent);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.6);
+    color: white;
+}
+
+.ambient-mini-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+}
+
+.ambient-mini-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+}
+
+.ambient-mini-dot.live {
+    background: #4ade80;
+    box-shadow: 0 0 10px #4ade80;
+}
+
+.ambient-mini-text {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ambient-mini-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ambient-mini-slider {
+    width: 90px;
+}
+
+/* =========================================================================
+   MODULE 3: FULL-SCREEN DISTRACTION-FREE FOCUS MODE
+========================================================================= */
+
+body.focus-mode-active {
+    overflow: hidden;
+}
+
+body.focus-mode-active .dashboard,
+body.focus-mode-active .ambient-mini-root {
+    visibility: hidden;
+}
+
+.focus-mode-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 105;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 32px 32px;
+    overflow-y: auto;
+    transition: opacity 0.3s ease;
+}
+
+.focus-mode-overlay.mode-transition-flash {
+    animation: focusModeFlash 0.65s ease;
+}
+
+@keyframes focusModeFlash {
+    0% { filter: brightness(1.25); }
+    100% { filter: brightness(1); }
+}
+
+.focus-mode-dimmer {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.35s ease;
+}
+
+.focus-mode-topbar,
+.focus-mode-center,
+.focus-mode-sound-drawer {
+    position: relative;
+    z-index: 2;
+}
+
+.focus-mode-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.focus-mode-top-left,
+.focus-mode-top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.focus-mode-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--focus-accent-soft);
+    border: 1px solid var(--focus-accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.focus-mode-clock {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--focus-text-muted);
+    font-variant-numeric: tabular-nums;
+    padding: 0 6px;
+}
+
+.fm-icon-btn {
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--focus-border);
+    background: var(--focus-card);
+    backdrop-filter: blur(12px);
+    color: var(--focus-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fm-icon-btn:hover,
+.fm-icon-btn.active {
+    background: var(--focus-accent-soft);
+    border-color: var(--focus-accent);
+}
+
+.fm-exit-btn:hover {
+    background: rgba(255, 49, 95, 0.32);
+}
+
+.focus-mode-center {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 540px;
+    padding: 16px 0;
+}
+
+.focus-mode-modes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.focus-mode-ring-wrap {
+    position: relative;
+    width: 380px;
+    height: 380px;
+    max-width: 82vw;
+    max-height: 82vw;
+}
+
+.focus-mode-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.focus-mode-time {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 92px;
+    font-weight: bold;
+    letter-spacing: -4px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 28px var(--focus-accent-glow);
+}
+
+.focus-mode-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.focus-mode-meta {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.focus-mode-task {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.focus-mode-quote {
+    font-size: 14px;
+    color: var(--focus-text-muted);
+    max-width: 440px;
+    line-height: 1.55;
+    font-style: italic;
+}
+
+.focus-mode-sound-drawer {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(50, 5, 22, 0.94), rgba(14, 1, 8, 0.97));
+    border: 1px solid var(--focus-accent);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+.fm-sound-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.fm-sound-drawer-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fm-sound-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+}
+
+.fm-sound-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.fm-active-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================================================
+   MODULE 4: THEME SELECTOR & CUSTOMIZER
+========================================================================= */
+
+.theme-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.theme-card {
+    position: relative;
+    padding: 12px;
+    border-radius: 14px;
+    background: var(--focus-card);
+    border: 1px solid var(--focus-border);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.theme-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--focus-accent);
+}
+
+.theme-card.active {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 2px var(--focus-accent-soft), 0 10px 26px var(--focus-accent-glow);
+}
+
+.theme-swatch {
+    height: 70px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.theme-swatch-ring {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 3px solid;
+}
+
+.theme-swatch-btn {
+    width: 44px;
+    height: 16px;
+    border-radius: 5px;
+}
+
+.theme-card-info strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 3px;
+}
+
+.theme-card-info span {
+    font-size: 12px;
+    color: var(--focus-text-muted);
+    line-height: 1.35;
+}
+
+.theme-delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.theme-customizer-box {
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--focus-card);
+    border: 1px solid var(--focus-border);
+}
+
+.theme-studio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.theme-color-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.color-picker-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--focus-text-muted);
+}
+
+.color-picker-item input[type="color"] {
+    width: 100%;
+    height: 36px;
+    border: 1px solid var(--focus-border);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.theme-effects-toggles {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 18px;
+}
+
+/* =========================================================================
+   MODULE 5: FOCUS ENVIRONMENT SETTINGS
+========================================================================= */
+
+.focus-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.focus-settings-card {
+    padding: 18px;
+    border-radius: 16px;
+    background: var(--focus-card);
+    border: 1px solid var(--focus-border);
+}
+
+.focus-settings-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+========================================================================= */
+
+@media (max-width: 780px) {
+    .theme-color-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .focus-settings-grid,
+    .theme-effects-toggles {
+        grid-template-columns: 1fr;
+    }
+
+    .focus-mode-overlay {
+        padding: 16px;
+    }
+
+    .focus-mode-time {
+        font-size: 64px;
+        letter-spacing: -2px;
+    }
+}
+
+@media (max-width: 550px) {
+    .timer-card-top-bar {
+        justify-content: center;
+    }
+
+    .mixer-add-row {
+        flex-direction: column;
+    }
+
+    .ambient-mini-bar {
+        padding: 10px 12px;
+    }
+
+    .focus-mode-time {
+        font-size: 54px;
+    }
+
+    .focus-mode-sound-drawer {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        width: auto;
+    }
+}
