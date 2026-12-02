@@ -61,15 +61,21 @@
 
 ## Screenshots
 
-> Add real screenshots to `docs/screenshots/` and update the links below when ready.
-
-| Focus Dashboard | Full-Screen Focus Mode |
+| Focus Dashboard | Dashboard & Productivity View |
 | :---: | :---: |
-| ![FocusMantra Dashboard](docs/screenshots/dashboard.png) | ![Distraction-Free Focus Mode](docs/screenshots/focus-mode.png) |
+| ![FocusMantra Dashboard](docs/screenshots/FocusMantraDashBoard.png) | ![FocusMantra Dashboard Overview](docs/screenshots/FocusMantraDashboard2.png) |
 
-| Sound Library & Multi-Layer Mixer | Timer Theme Customizer |
+| Full-Screen Focus Mode | Focus Environment Studio |
 | :---: | :---: |
-| ![Ambient Sound Mixer](docs/screenshots/sound-mixer.png) | ![Customizable Timer Themes](docs/screenshots/themes.png) |
+| ![Distraction-Free Focus Mode](docs/screenshots/FocusMode.png) | ![Focus Environment Studio](docs/screenshots/FcusEnvStudio.png) |
+
+| Ambient Sound Library & Mixer | Task Management |
+| :---: | :---: |
+| ![Ambient Sound Mixer](docs/screenshots/FocusSound.png) | ![Task Manager](docs/screenshots/TaskBar.png) |
+
+| Authentication (Sign In) |
+| :---: |
+| ![Sign In Page](docs/screenshots/SigninPage.png) |
 
 ---
 
